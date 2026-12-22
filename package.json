@@ -1,0 +1,57 @@
+{
+  "name": "xprivo-linux-client",
+  "productName": "xPrivo Chat",
+  "desktopName": "xprivo-linux-client.desktop",
+  "private": true,
+  "version": "5.0.0",
+  "description": "Linux desktop wrapper for xPrivo AI Chat (Electron, distributed as an AppImage)",
+  "license": "AGPL-3.0-or-later",
+  "main": "src/main.js",
+  "author": "Andreas Mueller",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build:appimage": "bash scripts/build-appimage.sh",
+    "appimage": "npm run build:appimage"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.xprivo.ai",
+    "productName": "xPrivo",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "executableName": "xprivo-linux-client",
+      "syncDesktopName": true,
+      "artifactName": "xPrivo_${version}_amd64.${ext}",
+      "synopsis": "Privacy-first AI chat and search",
+      "description": "xPrivo is an open-source, privacy-first AI assistant and independent search engine. Chat with xPrivo models or connect any OpenAI-compatible provider with your own API key. No account required; chats are stored locally on your device.",
+      "desktop": {
+        "entry": {
+          "Name": "xPrivo",
+          "Comment": "Privacy-first AI chat and search",
+          "Categories": "Utility;",
+          "StartupWMClass": "xprivo-linux-client"
+        }
+      }
+    },
+    "appImage": {
+      "executableArgs": []
+    }
+  }
+}

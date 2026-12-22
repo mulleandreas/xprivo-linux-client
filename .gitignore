@@ -1,0 +1,9 @@
+# Node dependencies
+/node_modules/
+
+# Electron / electron-builder output
+/dist/
+
+# Editor / OS noise
+*.swp
+.DS_Store
